@@ -1,4 +1,4 @@
-class TflintAT0660 < Formula
+class Tflint < Formula
   desc "Linter for Terraform files"
   homepage "https://github.com/terraform-linters/tflint"
   url "https://github.com/terraform-linters/tflint/archive/refs/tags/v0.66.0.tar.gz"
@@ -9,7 +9,7 @@ class TflintAT0660 < Formula
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args(output: bin/"tflint", ldflags: "-s -w")
+    system "go", "build", *std_go_args(ldflags: "-s -w")
   end
 
   test do
